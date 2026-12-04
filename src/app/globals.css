@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Clash Display", var(--font-display-fallback), sans-serif;
+  --font-sans: "Satoshi", var(--font-body-fallback), sans-serif;
+  --font-serif: var(--font-serif-editorial), Georgia, serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+/* ============================================================================
+   SWISS HIGH-CONTRAST DESIGN TOKENS (LIGHT DEFAULT + DARK MODE)
+   ============================================================================ */
+:root {
+  color-scheme: light;
+  --bg: #f2f2f2;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #e7e7e7;
+  --fg: #111111;
+  --fg-secondary: #525252;
+  --fg-muted: #838282;
+  --border-hairline: rgba(30, 30, 30, 0.12);
+  --border-strong: #1e1e1e;
+  --echo-1: #bfbfbf;
+  --echo-2: #c9c9c9;
+  --echo-3: #d2d2d2;
+  --echo-4: #dcdcdc;
+  --nav-bg: rgba(242, 242, 242, 0.92);
+  --footer-bg: #1e1e1e;
+  --footer-fg: #f6f6f6;
+  --footer-muted: rgba(246, 246, 246, 0.62);
+  --footer-border: rgba(255, 255, 255, 0.08);
+  --accent-pill-bg: #111111;
+  --accent-pill-fg: #f2f2f2;
+  --ease-editorial: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #0c0c0d;
+  --bg-elevated: #161618;
+  --bg-subtle: #141416;
+  --fg: #f4f4f4;
+  --fg-secondary: #b4b4b8;
+  --fg-muted: #82828a;
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-strong: #f4f4f4;
+  --echo-1: #303034;
+  --echo-2: #26262a;
+  --echo-3: #1e1e21;
+  --echo-4: #161619;
+  --nav-bg: rgba(12, 12, 13, 0.92);
+  --footer-bg: #070708;
+  --footer-fg: #f4f4f4;
+  --footer-muted: rgba(244, 244, 244, 0.6);
+  --footer-border: rgba(255, 255, 255, 0.08);
+  --accent-pill-bg: #f4f4f4;
+  --accent-pill-fg: #0c0c0d;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Clash Display", var(--font-display-fallback), sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif-editorial), Georgia, serif;
+}
+
+/* Sticky Navbar Blur only on Desktop >= 1024px (0ms scroll jank on mobile) */
+.swiss-nav {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 1024px) {
+  .swiss-nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Superdesign Hero Echo Stack Animations (GPU-only transform + opacity) */
+@keyframes echoEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes echoLayerDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0.06em, 0.06em, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-echo-fg {
+  animation: echoEnter 700ms var(--ease-editorial) both;
+}
+
+.hero-echo-layer {
+  will-change: transform, opacity;
+  animation: echoLayerDrift 850ms var(--ease-editorial) both;
+}
+
+@keyframes scrollCueFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.animate-scroll-cue {
+  will-change: transform;
+  animation: scrollCueFloat 2.4s ease-in-out infinite;
+}
+
+/* Scroll-triggered Reveal (GPU transform + opacity only) */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 700ms var(--ease-editorial),
+    transform 700ms var(--ease-editorial);
+}
+
+.reveal-base.reveal-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Superdesign Showcase Grayscale -> Color + 1.05x Scale Hover */
+.editorial-media {
+  filter: grayscale(22%);
+  transition:
+    transform 700ms var(--ease-editorial),
+    filter 700ms var(--ease-editorial);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .group:hover .editorial-media {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+}
+
+/* Superdesign Service Card 12deg Icon Rotate on Hover */
+.editorial-icon-box {
+  transition:
+    transform 450ms var(--ease-editorial),
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+@media (hover: hover) {
+  .group:hover .editorial-icon-box {
+    transform: rotate(12deg);
+  }
+}
+
+/* Below-the-fold rendering optimization for POCO F6 & mobile devices */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-echo-fg,
+  .hero-echo-layer,
+  .animate-scroll-cue,
+  .reveal-base {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Hide scrollbars on horizontal pill rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
